@@ -1,0 +1,77 @@
+use library
+
+db.members.insertMany([
+    {
+        name: "Ravi",
+        age: 22,
+        address: {
+            city: "Chennai",
+            pin: "600001"
+        },
+        borrowed: ["Python Basics", "MongoDB Guide"],
+        fee: 0
+    },
+    {
+        name: "Sita",
+        age: 21,
+        address: {
+            city: "Jaipur",
+            pin: "302001"
+        },
+        borrowed: ["MongoDB Guide"],
+        fee: 50
+    },
+    {
+        name: "Lakshmi",
+        age: 23,
+        address: {
+            city: "Mumbai",
+            pin: "400001"
+        },
+        borrowed: ["Python Basics"],
+        fee: 120
+    },
+    {
+        name: "Kumar",
+        age: 22,
+        address: {
+            city: "Chennai",
+            pin: "600028"
+        },
+        borrowed: [],
+        fee: 0
+    }
+])
+
+db.members.find(
+    {"address.city": "Chennai"},
+    {_id: 0, name: 1, address: 1}
+)
+
+db.members.find(
+    {borrowed: "MongoDB Guide"},
+    {_id: 0, name: 1, borrowed: 1}
+)
+
+db.members.find(
+    {borrowed: {$all: ["Python Basics", "MongoDB Guide"]}},
+    {_id: 0, name: 1}
+)
+
+db.members.find(
+    {borrowed: {$size: 0}},
+    {_id: 0, name: 1}
+)
+
+db.members.updateOne(
+    {name: "Sita"},
+    {$set: {"address.city": "Chennai"}}
+)
+
+db.members.countDocuments(
+    {fee: {$gt: 0}}
+)
+
+db.members.drop()
+
+
